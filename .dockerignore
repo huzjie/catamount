@@ -1,0 +1,17 @@
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.git/
+.gitignore
+.venv/
+venv/
+mnt/
+artifacts/
+data/replay/
+data/logs/
+_gen/
+*.log
+.DS_Store
+.pytest_cache/
+.ruff_cache/

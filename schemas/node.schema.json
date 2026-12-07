@@ -1,0 +1,64 @@
+{
+  "title": "catalog node",
+  "description": "单个 catalog 节点的序列化形态。快照文件里就是这些对象的数组。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "node_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "按发现顺序分配的序号。同一 resource 在多路径下共享此 id（硬链接）"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^mcp://"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "dir",
+        "tool",
+        "resource",
+        "skill",
+        "meta"
+      ]
+    },
+    "payload": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mode": {
+      "type": "string",
+      "pattern": "^0[0-7]{3}$"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "mtime": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "恒为 null——快照里不放时间戳，否则 digest 不可复现"
+    }
+  },
+  "required": [
+    "node_id",
+    "uri",
+    "path",
+    "kind"
+  ]
+}

@@ -1,0 +1,17 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: catamount
+  namespace: catamount
+  labels:
+    app.kubernetes.io/name: catamount
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: catamount
+  ports:
+    - name: http
+      port: 8765
+      targetPort: http
+      protocol: TCP

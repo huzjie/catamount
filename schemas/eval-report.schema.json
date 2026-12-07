@@ -1,0 +1,71 @@
+{
+  "title": "eval report",
+  "description": "eval --json 的输出。四套件：smoke / core / naming / runtime。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "suite": {
+      "type": "string",
+      "enum": [
+        "smoke",
+        "core",
+        "naming",
+        "runtime",
+        "all"
+      ]
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "assertions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "ok"
+        ]
+      }
+    }
+  },
+  "required": [
+    "suite",
+    "total",
+    "passed",
+    "failed",
+    "cases"
+  ]
+}

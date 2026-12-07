@@ -1,0 +1,9 @@
+# 评测配置
+eval:
+  suite: core
+  seeds: [1, 2, 3]
+  task_set: core
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

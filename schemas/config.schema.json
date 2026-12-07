@@ -1,0 +1,182 @@
+{
+  "title": "catamount config",
+  "description": "catamount 主配置文件的完整结构。所有字段都有默认值，最小可用配置是空文件。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "配置格式版本，当前恒为 1"
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "MCP 传输与握手参数",
+      "properties": {
+        "servers": {
+          "type": "array",
+          "items": {
+            "$ref": "server.schema.json"
+          },
+          "description": "要挂载的 MCP server 列表"
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 1,
+          "description": "握手并发度。>1 时不保证快照可复现"
+        },
+        "read_timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 30000
+        },
+        "handshake_timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 10000
+        },
+        "skip_failed_servers": {
+          "type": "boolean",
+          "default": true,
+          "description": "单台不可达时跳过而非整体失败"
+        },
+        "failed_server_cooldown_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 60000
+        }
+      },
+      "required": [
+        "servers"
+      ]
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "catalog 构建与预算",
+      "properties": {
+        "max_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "default": 262144,
+          "description": "节点数硬上限（父目录也计一次）"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 268435456,
+          "default": 67108864,
+          "description": "payload 字节上限"
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 16
+        },
+        "refresh_min_interval_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 5000
+        },
+        "refresh_invalidate_handles": {
+          "type": "boolean",
+          "default": false
+        },
+        "collision_policy": {
+          "type": "string",
+          "enum": [
+            "prefix-all",
+            "prefer-first"
+          ],
+          "default": "prefix-all"
+        }
+      }
+    },
+    "vfs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mountpoint": {
+          "type": "string",
+          "description": "挂载点路径，必须已存在"
+        },
+        "readonly": {
+          "type": "boolean",
+          "const": true,
+          "default": true,
+          "description": "恒为 true。catamount 不支持可写挂载"
+        },
+        "allow_other": {
+          "type": "boolean",
+          "default": false
+        },
+        "default_mode": {
+          "type": "string",
+          "pattern": "^0[0-7]{3}$",
+          "default": "0444"
+        }
+      },
+      "required": [
+        "mountpoint"
+      ]
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "executable": {
+          "type": "boolean",
+          "default": true,
+          "description": "工具脚本是否置执行位（POSIX only）"
+        },
+        "help_max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 4096
+        },
+        "heredoc_style": {
+          "type": "string",
+          "enum": [
+            "bash",
+            "posix"
+          ],
+          "default": "bash"
+        }
+      }
+    },
+    "obs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "events_path": {
+          "type": "string",
+          "default": "/var/log/catamount/events.jsonl"
+        },
+        "buffer_size": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 8192,
+          "description": "环形缓冲条数。无界缓冲会导致泄漏"
+        },
+        "capture_payload": {
+          "type": "boolean",
+          "default": false,
+          "description": "记录 payload 内容。默认关，含敏感数据风险"
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "mcp"
+  ]
+}

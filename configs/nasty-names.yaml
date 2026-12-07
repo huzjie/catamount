@@ -1,0 +1,8 @@
+# 恶心名字 fixture：验证路径编码不逃逸
+#
+#   python -m catamount ls --config configs/nasty-names.yaml resources
+#   预期出现 ~empty 和 %2E%2E 这样的段，且没有裸 .. 段
+servers:
+  - name: nasty
+    transport: memory
+    fixture: nasty

@@ -1,0 +1,62 @@
+{
+  "title": "bench report",
+  "description": "bench --json 的输出。discovery / large / refresh 三个场景。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "discovery",
+        "large",
+        "refresh",
+        "small"
+      ]
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "build_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lookup_p50_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lookup_p99_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "nodes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rss_mb": {
+      "type": "number",
+      "minimum": 0
+    },
+    "baseline_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actual_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "savings_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    }
+  },
+  "required": [
+    "scenario",
+    "digest"
+  ]
+}

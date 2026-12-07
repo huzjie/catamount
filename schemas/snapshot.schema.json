@@ -1,0 +1,42 @@
+{
+  "title": "snapshot header",
+  "description": "快照文件的元数据头。catalog --prebuild 的产物以此开头。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "magic": {
+      "type": "string",
+      "const": "CMTSNAP"
+    },
+    "snapshot_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "node_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "config_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "生成此快照时的配置摘要，用于判断配置是否变过"
+    }
+  },
+  "required": [
+    "magic",
+    "snapshot_version",
+    "digest",
+    "node_count"
+  ]
+}

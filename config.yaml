@@ -1,0 +1,48 @@
+# catamount mount config
+mount:
+  root: ./mnt
+  named: false
+  readonly: true
+  default_timeout_ms: 30000
+catalog:
+  max_nodes: 262144
+  max_bytes: 67108864
+  follow_templates: true
+  include_prompts: false
+cache:
+  max_entries: 256
+  max_bytes: 16777216
+  default_ttl_ms: 30000
+  warm_on_mount: false
+skills:
+  verify_digest: true
+  max_file_bytes: 1048576
+  allow_dynamic: true
+budget:
+  warn_ratio: 0.85
+  fail_on_overflow: true
+naming:
+  digest_prefix: 8
+  collision_prefix: true
+  reserved_server_prefix: ~server-
+tools:
+  default_timeout_s: 120
+  allow_background: true
+  max_args_bytes: 8388608
+obs:
+  http: 0
+  trace_ring: 512
+provider:
+  default_transport: http
+  retry: 1
+eval:
+  suite: smoke
+  seeds: [1, 2, 3]
+  task_set: core
+replay:
+  dir: ./data/replay
+  strict_digest: true
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

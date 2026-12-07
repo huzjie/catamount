@@ -1,0 +1,40 @@
+
+# 起一个带 HTTP 控制面的 catamount
+#
+#   docker compose up --build
+#   curl localhost:8765/health
+#   curl localhost:8765/ls?path=tools
+#
+# 只是本地调试用。生产部署见 deploy/k8s/。
+services:
+  catamount:
+    build: .
+    image: catamount:1.0.0
+    container_name: catamount
+    ports:
+      - "8765:8765"
+    volumes:
+      # 只读挂载配置与预设；挂载点目录给可写（它其实不写，但留口子）
+      - ./configs:/app/configs:ro
+      - ./config.yaml:/app/config.yaml:ro
+      - ./mnt:/app/mnt
+    environment:
+      PYTHONUNBUFFERED: "1"
+      CATAMOUNT_LOG_LEVEL: info
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/health',timeout=3).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    # catamount 是只读挂载器，除了 /tmp 不需要写任何地方
+    read_only: false
+    security_opt:
+      - no-new-privileges:true

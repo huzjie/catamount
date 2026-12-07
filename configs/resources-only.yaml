@@ -1,0 +1,10 @@
+# 只有资源的服务器：根下不应出现 tools/ 和 skills/
+#
+# 这是 "no_empty_dirs" 那条规则的配置侧验证——空目录会让 agent
+# 以为"工具没加载出来"，从而排查一个不存在的问题。
+catalog:
+  include_prompts: false
+servers:
+  - name: kb
+    transport: memory
+    fixture: kb

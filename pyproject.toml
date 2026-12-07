@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catamount"
+version = "1.0.0"
+description = "Mount any MCP server as a read-only filesystem (zero-dependency)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "huzjie" }]
+keywords = ["mcp", "model-context-protocol", "filesystem", "fuse", "agent", "tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.scripts]
+catamount = "catamount.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/huzjie/catamount"
+Issues = "https://github.com/huzjie/catamount/issues"
+
+[tool.setuptools.packages.find]
+include = ["catamount*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

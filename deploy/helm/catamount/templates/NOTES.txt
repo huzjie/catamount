@@ -1,0 +1,19 @@
+
+catamount {{ .Chart.AppVersion }} 已部署。
+
+1. 看状态：
+   kubectl get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. 本地访问：
+   kubectl port-forward svc/{{ include "catamount.fullname" . }} 8765:{{ .Values.service.port }}
+   curl localhost:8765/health
+   curl "localhost:8765/ls?path=tools"
+
+3. 改挂载内容：
+   编辑 values.yaml 的 config.servers，然后
+   helm upgrade {{ .Release.Name }} . -f values.yaml
+
+当前配置的服务器：
+{{- range .Values.config.servers }}
+  - {{ .name }} (transport={{ .transport }})
+{{- end }}

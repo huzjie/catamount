@@ -1,0 +1,80 @@
+{
+  "title": "obs event",
+  "description": "obs 事件流的单行结构。JSON Lines，一行一个事件。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "mount",
+        "unmount",
+        "read",
+        "readdir",
+        "stat",
+        "open",
+        "close",
+        "refresh",
+        "server_skipped",
+        "budget_halt",
+        "collision",
+        "error"
+      ]
+    },
+    "pid": {
+      "type": "integer"
+    },
+    "node_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "uri": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "duration_us": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "errno": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "detail": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "ts",
+    "event"
+  ]
+}

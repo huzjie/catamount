@@ -1,0 +1,18 @@
+# 按服务器分目录：根变成 ~server-docs/ 这样的形状
+#
+# 什么时候用：多个服务器有大量同名工具，或者你想让人一眼看出
+# "这个工具有几个版本"（docs:search 与 local:search 并存）。
+mount:
+  root: ./mnt
+  named: true
+  readonly: true
+naming:
+  collision_prefix: true
+  reserved_server_prefix: ~server-
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs
+  - name: local
+    transport: memory
+    fixture: local

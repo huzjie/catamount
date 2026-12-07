@@ -1,0 +1,100 @@
+{
+  "title": "MCP server declaration",
+  "description": "单台 MCP server 的声明。catamount 支持 stdio 与 http 两种传输。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "服务器名。用于碰撞前缀与 /servers/<name>/ 路径"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "transport": {
+      "type": "string",
+      "enum": [
+        "stdio",
+        "http",
+        "fixture"
+      ],
+      "default": "stdio"
+    },
+    "command": {
+      "type": "string",
+      "description": "transport=stdio 时的可执行文件"
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "transport=http 时的端点"
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "fixture": {
+      "type": "string",
+      "description": "transport=fixture 时的 fixture 名（见 testkit/fixtures）"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "command"
+      ],
+      "properties": {
+        "transport": {
+          "const": "stdio"
+        }
+      }
+    },
+    {
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "transport": {
+          "const": "http"
+        }
+      }
+    },
+    {
+      "required": [
+        "fixture"
+      ],
+      "properties": {
+        "transport": {
+          "const": "fixture"
+        }
+      }
+    }
+  ]
+}

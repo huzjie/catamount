@@ -1,0 +1,42 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catamount-config
+  namespace: catamount
+data:
+  config.yaml: |
+    mount:
+      root: /app/mnt
+      named: false
+      readonly: true
+      default_timeout_ms: 30000
+    catalog:
+      max_nodes: 262144
+      max_bytes: 67108864
+      follow_templates: true
+      include_prompts: false
+    cache:
+      max_entries: 256
+      max_bytes: 16777216
+      default_ttl_ms: 30000
+    skills:
+      verify_digest: true
+      max_file_bytes: 1048576
+    budget:
+      warn_ratio: 0.85
+      fail_on_overflow: true
+    naming:
+      digest_prefix: 8
+      collision_prefix: true
+    tools:
+      default_timeout_s: 120
+      allow_background: true
+      max_args_bytes: 8388608
+    obs:
+      http: 8765
+      trace_ring: 512
+    servers:
+      - name: docs
+        transport: memory
+        fixture: docs

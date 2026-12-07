@@ -1,0 +1,16 @@
+# 专门测同名冲突：两个 fixture 都有 search 类工具
+#
+# 期望：tools/ 下出现 docs:search_docs 与 local:search 并存，
+# 唯一名（fetch_page）保持原样。
+catalog:
+  max_nodes: 4096
+  max_bytes: 4194304
+naming:
+  collision_prefix: true
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs
+  - name: local
+    transport: memory
+    fixture: local

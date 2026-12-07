@@ -1,0 +1,97 @@
+
+# catamount Helm values
+
+replicaCount: 2
+
+image:
+  repository: catamount
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8765"
+  prometheus.io/path: "/stats"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+service:
+  type: ClusterIP
+  port: 8765
+
+# 挂载器配置（会渲染成 ConfigMap 的 config.yaml）
+config:
+  mount:
+    root: /app/mnt
+    named: false
+    readonly: true
+    default_timeout_ms: 30000
+  catalog:
+    max_nodes: 262144
+    max_bytes: 67108864
+    follow_templates: true
+    include_prompts: false
+  cache:
+    max_entries: 256
+    max_bytes: 16777216
+    default_ttl_ms: 30000
+  budget:
+    warn_ratio: 0.85
+    fail_on_overflow: true
+  tools:
+    default_timeout_s: 120
+    allow_background: true
+    max_args_bytes: 8388608
+  obs:
+    http: 8765
+    trace_ring: 512
+  servers:
+    - name: docs
+      transport: memory
+      fixture: docs
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: true
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

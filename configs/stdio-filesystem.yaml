@@ -1,0 +1,23 @@
+# 接一个真实的 MCP 服务器（filesystem）
+#
+# 需要先装：npx -y @modelcontextprotocol/server-filesystem /tmp
+# 建议流程：先 probe 看它返回什么，再 mount。
+#
+#   python -m catamount probe --config configs/stdio-filesystem.yaml
+#   python -m catamount mount --config configs/stdio-filesystem.yaml
+mount:
+  root: ./mnt
+  named: false
+  readonly: true
+catalog:
+  max_nodes: 8192
+  max_bytes: 8388608
+provider:
+  default_transport: stdio
+  retry: 1
+servers:
+  - name: fs
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    timeout_ms: 60000

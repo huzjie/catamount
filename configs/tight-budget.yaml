@@ -1,0 +1,14 @@
+# 紧预算：专门用来验证 BudgetExceeded 会正确触发
+#
+#   python -m catamount doctor --config configs/tight-budget.yaml
+#   预期 mount end-to-end 报 BudgetExceeded 或节点数被截断
+catalog:
+  max_nodes: 5
+  max_bytes: 1024
+budget:
+  warn_ratio: 0.5
+  fail_on_overflow: true
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

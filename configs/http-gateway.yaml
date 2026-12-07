@@ -1,0 +1,16 @@
+# HTTP 控制面：起一个调试用的 web 端点
+#
+#   python -m catamount serve --config configs/http-gateway.yaml
+#   curl localhost:8765/health
+#   curl localhost:8765/ls?path=tools
+#   curl "localhost:8765/tool?name=fetch_page&args=%7B%22url%22%3A%22https%3A%2F%2Fexample.com%22%7D"
+obs:
+  http: 8765
+  trace_ring: 1024
+tools:
+  default_timeout_s: 60
+  max_args_bytes: 8388608
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

@@ -1,0 +1,12 @@
+# 最小可用配置：一个内存 fixture，什么都不开
+mount:
+  root: ./mnt
+  named: false
+  readonly: true
+catalog:
+  max_nodes: 1024
+  max_bytes: 1048576
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

@@ -1,0 +1,11 @@
+# 回放配置：录一次操作序列，之后逐字节比对
+#
+#   python -m catamount replay --config configs/replay.yaml --record
+#   python -m catamount replay --config configs/replay.yaml --verify
+replay:
+  dir: ./data/replay
+  strict_digest: true
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

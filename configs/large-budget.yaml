@@ -1,0 +1,21 @@
+# 大预算：给"API endpoint 爆炸"型服务器用（接近 100 万的硬上限）
+#
+# 警告：26 万个节点不是一个 agent 能有效探索的规模。调预算之前先想想
+# 能不能按 tag / 前缀过滤，只挂一部分。这里的数字是"技术上能跑"，
+# 不是"应该这么配"。
+catalog:
+  max_nodes: 999000
+  max_bytes: 268435456
+  follow_templates: false
+  include_prompts: false
+cache:
+  max_entries: 1024
+  max_bytes: 67108864
+  default_ttl_ms: 120000
+budget:
+  warn_ratio: 0.7
+  fail_on_overflow: true
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

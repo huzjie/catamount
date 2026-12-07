@@ -1,0 +1,33 @@
+{
+  "title": "MCP resource",
+  "description": "MCP resource 描述。对齐 MCP 2025-11 规范的 resources/list 元素。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "mimeType": {
+      "type": "string",
+      "description": "如 text/markdown、application/json、application/octet-stream"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "annotations": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "uri",
+    "name"
+  ]
+}

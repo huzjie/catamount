@@ -1,0 +1,116 @@
+{
+  "title": "catalog stats",
+  "description": "catalog --stats --json 的输出。用于监控预算用量、跳过的 server、快照 digest。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "nodes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_nodes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "depth_max": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skipped_servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ]
+      }
+    },
+    "collisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "prefix-all",
+              "prefer-first"
+            ]
+          },
+          "bare_name": {
+            "type": "string",
+            "enum": [
+              "present",
+              "removed"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "candidates",
+          "resolution",
+          "bare_name"
+        ]
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "快照内容哈希。与遍历顺序无关"
+    },
+    "snapshot_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "build_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "halted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "预算超限时停在哪个 URI；未超限为 null"
+    }
+  },
+  "required": [
+    "nodes",
+    "bytes",
+    "digest"
+  ]
+}

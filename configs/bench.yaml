@@ -1,0 +1,10 @@
+# 基准配置：4 个套件
+#
+#   python -m catamount bench --config configs/bench.yaml
+#   报 p50 / p90 / p99
+obs:
+  trace_ring: 2048
+servers:
+  - name: docs
+    transport: memory
+    fixture: docs

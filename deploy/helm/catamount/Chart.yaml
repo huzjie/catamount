@@ -1,0 +1,19 @@
+
+apiVersion: v2
+name: catamount
+description: Mount any MCP server as a read-only filesystem
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+home: https://github.com/huzjie/catamount
+sources:
+  - https://github.com/huzjie/catamount
+keywords:
+  - mcp
+  - filesystem
+  - agent
+  - tools
+maintainers:
+  - name: huzjie
+annotations:
+  category: DeveloperTools
